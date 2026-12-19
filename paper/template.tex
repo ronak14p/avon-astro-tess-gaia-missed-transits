@@ -1,0 +1,211 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt,headsep=17pt,footskip=25pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{006D69}
+\definecolor{ink}{HTML}{15324A}
+\definecolor{ash}{HTML}{486173}
+\hypersetup{pdftitle={Searching two TESS sectors for uncatalogued transits},pdfauthor={Ronak Patel},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ash} AVON LABS \quad / \quad TIME-DOMAIN ASTRONOMY}
+\fancyhead[R]{\footnotesize\sffamily\color{ash} TESS \quad 01--02}
+\fancyfoot[L]{\footnotesize\sffamily\color{ash} Transit search \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\parttitle}[2]{\clearpage{\small\sffamily\bfseries\color{sea} #1\par}\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink} #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{ink}#1\par}\nopagebreak}
+\newcommand{\fig}[3]{\par\vspace{3pt}\noindent\includegraphics[width=\linewidth]{../figures/#1.png}\par\nopagebreak{\small\color{ash}\textbf{Figure #2.} #3\par}\vspace{3pt}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\earth}{R_{\oplus}}
+\newcommand{\ppm}{\,\mathrm{ppm}}
+\linespread{1.052}\selectfont
+\raggedbottom
+\author{Ronak Patel \\ Avon Labs \\ \texttt{ronak@avonlabs.com}}
+\begin{document}
+{\small\sffamily\bfseries\color{sea} OBSERVATIONAL STUDY \quad / \quad 19 DECEMBER 2026\par}
+\vspace{8pt}
+{\fontsize{25}{29}\selectfont\bfseries\sffamily\color{ink} Searching two TESS sectors for\\uncatalogued transits\par}
+{\large\color{ash} A null result for @@blind@@ bright dwarfs and a test of the cost of rejecting blends\par}
+\vspace{4pt}
+\makeatletter
+{\sffamily\bfseries\@author\par}
+\makeatother
+\sub{Abstract}
+A periodic dip in a TESS aperture can come from a planet, a variable star or an eclipse on another source. We searched the two-minute light curves of @@blind@@ bright stars without listed TESS objects of interest in Sectors 1 and 2. Our selection excluded known planet hosts and used Gaia DR3 to restrict astrometric quality and crowding. A separate group of @@nTOI@@ TOI and @@nCTOI@@ community TOI hosts tested the search against catalogued events.
+
+A box search over 0.65--15 days returned @@peakn@@ above-threshold peaks on @@passone@@ unlisted stars. Only TIC 349275562 passed all photometric tests. Its two nearby periods coincide with strong stellar modulation, its field contains possible blends, and the fitted dips do not recur convincingly at fixed timings in Sectors 3--6. The same search recovered both listed signals on TOI-119, which remained visible in those later data. We retain no unlisted candidates.
+
+Of @@trials@@ synthetic transits injected into real light curves, @@detect@@ matched and @@vetted@@ passed all cuts. At $8\,\earth$ and 3.6 days, @@best@@ of 80 passed. The conservative neighbour veto dominated the sensitivity loss, rejecting @@cell_veto@@ of @@cell_matches@@ matched peaks. For independent hosts and impact parameters uniform on $0\leq b<0.8$, the pointwise 95\% upper limit on the fraction hosting such an additional \emph{transiting} signal is @@bound@@\%. Because we excluded TOIs, we expect few large, short-period signals in this sample. The search leaves substantial room for small planets.
+
+\sub{Why repeat the search?}
+The overlap of adjacent sectors offers a short baseline on which to test whether an event repeats across an instrumental boundary. It also allows a check of how readily a simple pipeline can mistake the changing minima of a rotating star for transits. We can quantify the trade-off between a short candidate list and sensitivity by measuring the events lost to each screen. A strict test of field contamination even rejects the two catalogued TOI-119 signals after they have been recovered.
+
+{\small\color{ash}\textbf{Scope.} This is a targeted reanalysis of public photometry. Catalogue status refers to the retrieved snapshots. No object is assigned a new planetary classification.\par}
+
+\parttitle{01 \quad SAMPLE}{A defined two-sector population}
+We intersected the MAST SPOC two-minute product lists for TESS Sectors 1 and 2 \cite{tess}. All @@paired@@ common identifiers returned TIC records \cite{tic}. We retained @@bright@@ stars with $7\leq T<11$, then @@dwarf@@ with $0<R_\star<1.45\,R_\odot$, positive mass and $\log g>4.1$ in cgs units. Requiring proper motions, no TIC disposition and a contamination ratio in $[0,0.10)$ left @@clean@@ stars. A TIC match or separation below $10''$ from a NASA Exoplanet Archive default planet host removed @@removed@@, leaving @@no_ps@@.
+
+We retained all @@known@@ hosts in the archive TOI or ExoFOP CTOI snapshots. To limit the cost of the two-sector searches, we made a single random draw of @@drawblind@@ other stars without replacement from the TIC-sorted list (seed 1907). The Gaia cuts left @@blind@@ unlisted stars. We neither targeted that count nor repeated the draw. Independent ExoFOP TOI membership differed for @@psdiff@@ of the @@draw@@ drawn stars. The nearest retained draw to a listed planet host was @@distance@@ arcsec away. This design deliberately overrepresents the comparison stars. We use the term blind for the unlisted draw because the selection uses no flux statistic. The analysis was exploratory and the thresholds were not preregistered.
+\fig{sample}{1}{The complete draw. Pale points fail at least one Gaia cut. Absolute magnitudes use inverse parallax without extinction or zero-point corrections and serve only as a diagnostic. The dashed line marks RUWE 1.4.}
+We propagated TIC coordinates linearly from 2000 to 2016 using the two proper motions. All @@match@@ nearest Gaia DR3 matches \cite{mission,gaia} were within $0.8''$ (maximum $@@offset@@''$), had no second match inside $1''$ and agreed in $G$ within 0.5 mag. Requiring RUWE below 1.4, no DR3 non-single-star flag, parallax S/N at least 10 and a measured colour left @@astrometry@@ stars. Within $60''$, the brightest neighbour had to contribute less than 0.10 times the host's $G$ flux and the sum less than 0.20. This left @@field@@ stars. The @@blind@@ unlisted stars have median $T=@@tall@@$ and $R_\star=@@rmed@@\,R_\odot$.
+
+\parttitle{02 \quad PHOTOMETRY}{What survives a one-day median filter?}
+We searched the systematics-corrected aperture flux (PDCSAP) from the TESS Science Processing Operations Center \cite{jenkins}. Its presearch data conditioning builds on the Kepler pipeline \cite{pdc1,pdc2,pdc3}. The original simple-aperture photometry (SAP) and both moment centroids provide parallel diagnostics. Times are BTJD, or barycentric Julian date minus 2,457,000 in the TDB convention. The cache preserves those columns, cadence flags and the pipeline crowding fraction. We checked the TIC, sector and time origin in each product before compression.
+\fig{lightcurves}{2}{Unflattened quality-zero photometry, scaled by each sector median. The darker line follows medians in 0.12-day bins. The vertical scales differ. The right panel shows why a locally measured dip can have a much longer origin. One ppt is one part per thousand.}
+\sub{Windows and outliers}
+We required finite fluxes, times and centroids and a zero quality word. We discarded samples within 0.08 days of a flagged reaction-wheel desaturation (value 32) \cite{spoc}. Gaps longer than 0.20 days divide the data into segments. Segments with fewer than 600 surviving cadences were dropped. Ten-minute bins anchored near each segment start needed at least three measurements. We removed 0.15 days at either end after flattening. These buffers reduce sensitivity to ramps and flags but leave some correlated noise.
+
+\sub{Flattening and its failure mode}
+We divided each binned flux series by a reflected 145-bin running median, subtracted unity and converted to parts per million. For centroids we subtracted their running medians. We clipped positive flux excursions above eight robust scatter units and kept negative dips. The median blind-star scatter was @@scatter@@ ppm per retained bin. Throughout, a robust scatter is 1.4826 times the median absolute deviation. A moving median follows much of a smooth wave but rounds its extrema. Narrow residual minima at the wave period are therefore possible even when the original light curve contains no abrupt eclipse.
+
+\parttitle{03 \quad SEARCH}{Finding peaks and testing a second period}
+We ran box least squares \cite{bls} with Astropy \cite{astropy13,astropy18,astropy22}. Each time series had a common uncertainty equal to its robust scatter. At each of 8,000 logarithmically spaced periods between 0.65 and 15 days we searched durations of 1, 1.5, 2, 3, 4 and 5 hours. The phase grid used four steps per shortest duration. We refined the best period with 41 trials within $\pm0.045\%$, clipped to the search band, with ten phase steps per shortest duration.
+
+Let $S(P)$ be the maximum box depth divided by its white-noise error at period $P$. We required a refined $S\geq9$ and a coarse-grid robust signal detection efficiency
+\[
+ {\rm SDE}=\frac{\max S-\operatorname{median} S}
+ {1.4826\,\operatorname{median}|S-\operatorname{median} S|}\geq6.
+\]
+These are operational cuts. Maximization over correlated boxes prevents a direct Gaussian interpretation. After either a plausible or an implausible threshold crossing, we excised points within 0.8 fitted durations of each centre and repeated the search once.
+\fig{periodograms}{3}{Box S/N as a function of trial period. Dots mark the coarse maxima and headings give refined periods. Masking on TIC 278683844 reveals a well-separated second peak. On TIC 349275562 the next peak stays close to the first one.}
+A second fit need not describe a second body. A broad minimum can have unmasked wings, and the sampling window changes when an entire train of events is removed. We therefore report both the number of fits and the number of distinct hosts.
+
+\parttitle{04 \quad VETTING}{How the search narrowed to one field}
+An event needed at least three bins and half the expected box coverage. We required three such events, at least 65\% with positive depth, and mean depths in both sectors above 20\% of the fit. The reference flux was the median farther than one duration $D$ from a centre. We slid the box through 101 phases from $1.15D$ to $P-1.15D$. The larger of the robust scatter of those depths and the per-bin scatter divided by $\sqrt{N_{\rm in}}$ defined the phase noise. A depth below seven such units failed.
+\fig{diagnostics}{4}{A. Teal points pass both thresholds. B. Box significance can substantially exceed the ratio obtained from other phases. The dashed horizontal line shows the phase-noise requirement.}
+{\small\centering
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ &\multicolumn{2}{c}{Blind}&\multicolumn{2}{c}{Comparison}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+After cut & Fits & Stars & Fits & Stars\\\midrule
+@@loss@@
+\bottomrule\end{tabular}\par}
+{\small\color{ash}\textbf{Table 1.} Cumulative counts across both passes. A fit failing several tests leaves the table at the first failure. Multiple periods on one star count once in a star column.\par}
+In days and solar units, we used $a/R_\star=4.2083\,P^{2/3}M_\star^{1/3}/R_\star$ and $k=\sqrt{\delta}$ for fractional depth $\delta$. We required $109.1 R_\star k\leq18$ Earth radii, $D/P\leq0.15$, and $D$ between 0.25 and 1.55 times the central circular duration $(P/\pi)\arcsin[(1+k)R_\star/a]$. These broad tolerances can still exclude grazing or eccentric transits.
+
+\parttitle{05 \quad CATALOGUE CONTROLS}{Recovering both periods on TOI-119}
+The comparison sample comprises hosts with TOI or community TOI entries, including false positives and long-period objects. We matched a threshold peak to the closest catalogue period by fractional error, requiring an offset below 0.2\% and a propagated epoch within half a fitted duration. We gave no credit for harmonics. Among selected stars, @@toimat@@ of @@toiden@@ in-band TOI entries and @@ctoimat@@ of @@ctoiden@@ in-band CTOI entries matched. These fractions reflect catalogue heterogeneity, uncertain ephemerides and limited time coverage. The CTOI entries can also include alternative periods for one star.
+\fig{controls}{5}{Mean flux in 25 time bins around each fitted centre on TIC 278683844. Shading marks the fitted box. The longer period comes from the second search after masking the shorter signal. Both sectors contribute to both dips.}
+\sub{A direct ephemeris check}
+The two TOI recoveries were TOI-119.01 and TOI-119.02, both listed as PC. The epoch residuals were $@@a1epoch_offset_h@@$ and $@@a2epoch_offset_h@@$ hours. The fits used @@a1events@@ and @@a2events@@ adequately covered events. The two depths correspond to similar apparent radii under the undiluted small-planet approximation. We use the catalogue for identification only, without fitting the search to its ephemerides.
+
+{\small\centering
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+TIC & Pass & $P$ (d) & $T_0$ (BTJD) & $D$ (h) & ppm & S/N & $\earth$\\\midrule
+@@cases@@
+\bottomrule\end{tabular}\par}
+{\small\color{ash}\textbf{Table 2.} Box fits on the comparison host and the last unlisted field. Values are grid estimates. Digits allow reproduction of later windows and do not give measurement uncertainties. None passes the blend test.\par}
+
+\parttitle{06 \quad FALSE POSITIVES}{Alternating depths and other eclipses}
+We measured the depth separately on the two parities of the cycle number. For $N_o$ and $N_e$ in-box bins and phase noise $\sigma_\phi$, the comparison scale is
+\[
+ \sigma_{oe}=\sigma_\phi\sqrt{(N_o+N_e)(1/N_o+1/N_e)}.
+\]
+We rejected a difference at or above $3.5\sigma_{oe}$. The same out-of-transit scan supplied a secondary-eclipse screen. A positive dip of at least four phase units at phase 0.5 or five anywhere in the scan failed. The overlapping control boxes are dependent. These ratios rank discrepancies and have no calibrated tail probability.
+\fig{parity}{6}{The rejected unlisted field (left) has broad shoulders and similar even and odd depths. The listed binary TIC 231840927 (right) alternates in depth. A difference between adjacent eclipses can indicate that the box search returned half an orbital period.}
+\sub{Checks against independent catalogues}
+TIC 231840927 matched a community ephemeris at @@c1period@@ days and appears in the short-cadence TESS eclipsing-binary catalogue \cite{eb}. Its odd and even depths were @@c1odd_ppm@@ and @@c1even_ppm@@ ppm, a discrepancy of @@c1odd_z@@ comparison units. Across the selected stars, @@ebs@@ had a TESS binary match and @@nr@@ matched the Gaia DR3 eclipsing-binary table. The SIMBAD service and its mirror returned errors, so object types from that service remain unknown. Absence from a binary table cannot exclude an eclipse.
+
+The other unlisted star reaching the secondary cut, TIC 142149242, had a @@d1period@@-day peak. Its phase-0.5 statistic was $@@d1secondary_z@@$, indicating a brightening relative to the reference. Another phase reached a positive @@d1max_secondary_z@@. Periodic variability can trigger this test without a physical secondary eclipse.
+
+\parttitle{07 \quad LOCALIZATION}{How bright must a contaminant be?}
+The two centroid coordinates were tested separately. We divided the in-box mean displacement from the reference by the greater of the control scatter and a white-noise floor, rejecting either axis at four units. We also required the fitted window in SAP to show at least one quarter of the PDCSAP depth. TIC 349275562 had a maximum first-pass displacement of @@b1centroid_z@@ comparison units. A stable centroid cannot identify the source of a small dip.
+\fig{neighbors}{7}{Gaia DR3 sources within one arcminute. North is up and east is left. Orange points can supply the first fitted depth under the two-source flux test. Symbol area increases with flux. These circles describe the catalogue query, not an aperture model.}
+For each neighbour we computed $r=10^{-0.4(G_n-G_\star)}$. With equal throughput and only those two sources, complete disappearance of the neighbour yields a depth $r/(1+r)$. We withheld any signal no deeper than the largest such value, or with a missing neighbour magnitude. The veto uses $G$ as a proxy for the TESS band and compares to a crowding-corrected depth. It ignores aperture weights and colour terms. It can both reject a real on-target event and overlook an unresolved red contaminant.
+
+{\small\centering
+\begin{tabular}{@{}llrrr@{}}\toprule
+TIC & Neighbour Gaia DR3 & Separation ($''$) & $G$ & Maximum ppm\\\midrule
+@@neighbor@@
+\bottomrule\end{tabular}\par}
+{\small\color{ash}\textbf{Table 3.} Neighbours capable of mimicking the first fitted depth in each field. Their presence motivates pixel-level localization. It does not establish which object varied.\par}
+
+\parttitle{08 \quad LATER OBSERVATIONS}{Do the predicted dips return?}
+We acquired Sectors 3--6 for the recovered pair and the one unlisted host that reached the final veto. We held each two-sector period, phase and width fixed. At each predicted window we used the out-of-transit median minus the mean in the window, with the same phase noise estimate as before. These independent time intervals were chosen after inspecting the search and cannot calibrate a survey-wide false alarm rate.
+\fig{holdout}{8}{Depth at the fixed timings. Shading indicates the search sectors. Bars give the empirical noise scale. For comparability, the second timing is evaluated on the full light curve in every sector, without excising the first signal.}
+{\small\centering
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+TIC & Pass & Period (d) & In-box bins & Depth (ppm) & Noise (ppm)\\\midrule
+@@test@@
+\bottomrule\end{tabular}\par}
+{\small\color{ash}\textbf{Table 4.} Combined Sectors 3--6, measured on the pooled bins. Positive values indicate dimming.\par}
+TIC 349275562 (Gaia DR3 5282328020487289856, RUWE @@b1ruwe@@) had @@b1events@@ well-covered events at @@b1period@@ days. Before filtering, its first-sector 1st--99th percentile range was @@span@@ ppt. A Lomb--Scargle fit \cite{ls} on 20,000 evenly spaced frequencies over the search band peaked at @@lo1@@ and @@lo2@@ days in the first two sectors, with normalized powers @@pow1@@ and @@pow2@@. Gaia's classifier assigns SOLAR\_LIKE with score @@b1best_class_score@@ \cite{var}.
+
+An independent referee check using a separate search found S/N of 4.3, 8.2 and 22.4 for detrending windows of about 0.5, 1 and 2 days, respectively. The signal never ranked first in those searches. The neighbour veto formally rejected the fits. The strongest evidence against a transit comes from the roughly 8.5-day modulation consistent with stellar rotation and the signal's sensitivity to detrending. A drifting ephemeris could also weaken later dips.
+
+\parttitle{09 \quad SYNTHETIC INJECTIONS}{Measuring the cost of each cut}
+Each of nine cells contains 80 independent simulations. For each we drew a blind star uniformly with replacement, a phase uniformly over one period and an impact parameter $b$ uniformly on $[0,0.8)$. Seed 552211 produced @@trials@@ trials on @@nstars@@ distinct real stars. We inserted a single synthetic, symmetric, flat-bottomed trapezoid at the original cadence, before ten-minute averaging or median filtering. Its fractional depth was $k^2$ with $k=R_p/(109.1R_\star)$. Circular outer and inner contact durations were
+\[
+ T_\pm={P\over\pi}\arcsin\sqrt{\frac{(1\pm k)^2-b^2}{(a/R_\star)^2-b^2}}.
+\]
+Both flux products were multiplied by one minus the model loss, scaled by the pipeline crowding fraction for SAP. Centroids, the window function and existing variability were left intact. The experiment measures recovery conditional on the archived reduction and an on-target model with unchanged centroids. It omits limb darkening, upstream pipeline losses and pixel-level motion.
+\fig{recovery}{9}{Synthetic signals only. Each entry gives the count out of 80 at one period and radius. Left, a first-pass threshold crossing with period and epoch agreement. Right, the same match after all screens, including the field veto.}
+We required the same period and centre tolerances as for the catalogue. We credited only first-pass matches, a deliberately conservative convention for the two-pass survey. Among @@detect@@ matching peaks, @@veto@@ reached the neighbour cut and failed it. Only @@vetted@@ passed everything. The large gap between the panels quantifies the penalty of treating a possible contaminant as grounds for exclusion. It also explains why recovering the TOI-119 pair is compatible with zero retained comparison signals.
+
+\parttitle{10 \quad CONDITIONAL LIMITS}{What the absence of survivors constrains}
+Let $f$ be the common probability that a blind star hosts one additional transiting signal with the cell's period, radius and assumed impact distribution. Given independent hosts with individual efficiencies $q_i$ and mean $q$, the arithmetic--geometric mean inequality gives
+\[
+ \Pr(0\mid f)=\prod_{i=1}^N(1-fq_i)\ \leq\ (1-fq)^N.
+\]
+We model the injection experiment as independent draws from the fixed sample with random phase and impact parameter. For $k$ successes in $m=80$ trials, let $L$ be the 0.025 quantile of $\mathrm{Beta}(k,m-k+1)$, taking $L=0$ at $k=0$. This is a one-sided 97.5\% Clopper--Pearson lower bound on $q$. Inverting a 2.5\% zero-count tail at $L$ gives
+\[
+ f_{95}=\min\!\left(1,\frac{1-0.025^{1/N}}{L}\right),\qquad N=@@blind@@.
+\]
+The two 2.5\% error allowances give a conservative pointwise 95\% construction under this model. Using only first-pass efficiency gives up potential sensitivity to additional second-pass detections.
+
+{\small\centering
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$P$ (d)&$\earth$&Matched&Accepted&$\hat q$ (\%)&$L$ (\%)&$N\hat q$&$f_{95}$ (\%)\\\midrule
+@@limits@@
+\bottomrule\end{tabular}\par}
+{\small\color{ash}\textbf{Table 5.} Each row uses 80 trials. A dash denotes a bound capped at unity. The effective exposure $N\hat q$ uses the empirical acceptance fraction. The last column includes uncertainty from finite injection counts.\par}
+\sub{Interpretation}
+The tightest bound, @@bound@@\%, applies to transiting $8\,\earth$ signals at 3.6 days with $b$ uniform on $[0,0.8)$. The conservative neighbour veto dominates the sensitivity loss in this cell, rejecting @@cell_veto@@ of @@cell_matches@@ matched peaks. Excluding TOIs removes many readily detected events, so we expect few large, short-period signals in this sample. The limits are pointwise, without simultaneous coverage. Low acceptance leaves weak constraints at $2\,\earth$. Different stars and phases in each cell can produce small fluctuations across periods.
+
+\parttitle{11 \quad DISCUSSION}{What an improved search should preserve}
+\sub{A diagnostic for stellar variability}
+Of @@passone@@ unlisted stars crossing the box thresholds, @@nearLS@@ had a first-pass period within 5\% of a strongest sinusoidal period in at least one search sector. We computed this comparison on quality-zero PDCSAP before flattening. Each sector was tested independently on the frequency grid used for TIC 349275562. We did not veto stars using this agreement. True transits contain Fourier power at the orbital period and its harmonics, and a variable host can also harbour a planet.
+
+The behaviour of TIC 349275562 illustrates how correlated variability can pass several tests together. A periodic minimum can occur in both sectors, alternate little in depth and leave the image centroid fixed. If the filter removes most of a smooth wave, a residual can occupy a small part of the phase curve. A second search through the masked series can then find a nearby period. Comparing both the original waveform and a later time interval helps identify this failure mode without assuming an astrophysical classification.
+
+\sub{Which observations would change the conclusion?}
+The limiting observation for a field with possible blends is the location of the missing flux. Difference images from the target pixels, reconstructed aperture masks and resolved time-series observations can distinguish a bright host from a fainter eclipsing source. A real localization test would also need injections into the images to calibrate its own acceptance rate. The scalar field veto here is intentionally conservative about the list of survivors and demonstrably expensive in sensitivity.
+
+\sub{Limits of the population model}
+These stars had two-minute observations in both sectors, small TIC contamination estimates, clean astrometry and no catalogue entry at selection. The sample excludes many of the easiest known transits by design. The bounds condition on that selection and treat archived residuals as representative noise. They cannot be applied directly to an unselected stellar population, to randomly oriented orbits or to the occurrence of planets regardless of inclination. The calculation ignores uncertainty in stellar parameters, the possibility of unresolved multiplicity and correlations between targets sharing detector systematics. None is covered by the finite-trial error allowance.
+
+\sub{Conclusion}
+No unlisted signal met every criterion. The most informative positive result is the recovery and later recurrence of both TOI-119 periods. The main sensitivity loss arises after period detection, where flux ratios alone cannot localize a dimming. A larger search would benefit from replacing that exclusion with measured spatial information.
+
+\parttitle{12 \quad REPRODUCIBILITY}{Data, methods and references}
+The accompanying archive contains the MAST product lists, TIC responses, NASA Exoplanet Archive planet-host and TOI snapshots, selected ExoFOP columns, Gaia DR3 fields and variability tables, and the CDS binary catalogue. Public data were retrieved on 19 December 2026. The request ledger records the endpoint, query, UTC time and content digests. FITS summaries preserve the columns used by the analysis. The source lists and query snapshots fix the membership of a changing catalogue.
+
+The selection and neighbour tables include excluded draws. The vetting table records every best fit and its failed checks. The signals table is restricted to threshold crossings. The candidate table is empty apart from its header. Synthetic trials have their own table and flag. Times in search outputs are BTJD and catalogue epochs are BJD. The verification script rebuilds the numerical tables, plots and typeset source from the local cache.
+
+\sub{Data acknowledgements}
+This work uses NASA TESS data served by the Mikulski Archive for Space Telescopes, the NASA Exoplanet Archive and ExoFOP at IPAC, observations from the ESA Gaia mission processed by the Gaia Data Processing and Analysis Consortium, and the VizieR catalogue service at CDS through its Harvard mirror. No proprietary observations were used.
+
+\begingroup\small
+\makeatletter\renewcommand\section[2]{\sub{References}}\makeatother
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{tess} Ricker, G. R., et al. (2015). JATIS 1, 014003. \doi{10.1117/1.JATIS.1.1.014003}.
+\bibitem{tic} Stassun, K. G., et al. (2019). AJ 158, 138. \doi{10.3847/1538-3881/ab3467}.
+\bibitem{mission} Gaia Collaboration, Prusti, T., et al. (2016). A\&A 595, A1. \doi{10.1051/0004-6361/201629272}.
+\bibitem{gaia} Gaia Collaboration, Vallenari, A., et al. (2023). A\&A 674, A1. \doi{10.1051/0004-6361/202243940}.
+\bibitem{jenkins} Jenkins, J. M., et al. (2016). Proc. SPIE 9913, 99133E. \doi{10.1117/12.2233418}.
+\bibitem{pdc1} Stumpe, M. C., et al. (2012). PASP 124, 985. \doi{10.1086/667698}.
+\bibitem{pdc2} Smith, J. C., et al. (2012). PASP 124, 1000. \doi{10.1086/667697}.
+\bibitem{pdc3} Stumpe, M. C., et al. (2014). PASP 126, 100. \doi{10.1086/674989}.
+\bibitem{spoc} MAST. \href{https://outerspace.stsci.edu/spaces/TESS/pages/14563420/2.0\%2B-\%2BData\%2BProduct\%2BOverview}{TESS Archive Documentation, Data Product Overview}. Cadence quality flags.
+\bibitem{bls} Kov\'acs, G., Zucker, S., and Mazeh, T. (2002). A\&A 391, 369. \doi{10.1051/0004-6361:20020802}.
+\bibitem{astropy13} Astropy Collaboration (2013). A\&A 558, A33. \doi{10.1051/0004-6361/201322068}.
+\bibitem{astropy18} Astropy Collaboration (2018). AJ 156, 123. \doi{10.3847/1538-3881/aabc4f}.
+\bibitem{astropy22} Astropy Collaboration (2022). ApJ 935, 167. \doi{10.3847/1538-4357/ac7c74}.
+\bibitem{eb} Pr\v sa, A., et al. (2022). ApJS 258, 16. \doi{10.3847/1538-4365/ac324a}. VizieR J/ApJS/258/16.
+\bibitem{ls} VanderPlas, J. T. (2018). ApJS 236, 16. \doi{10.3847/1538-4365/aab766}.
+\bibitem{var} Rimoldini, L., et al. (2023). A\&A 674, A14. \doi{10.1051/0004-6361/202245591}.
+\end{thebibliography}
+\endgroup
+\end{document}
